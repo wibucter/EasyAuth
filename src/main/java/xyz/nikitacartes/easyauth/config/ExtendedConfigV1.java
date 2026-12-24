@@ -305,7 +305,7 @@ public class ExtendedConfigV1 extends ConfigTemplate {
             URL of the Mojang API.""")
         public String url = "https://api.minecraftservices.com/minecraft/profile/lookup/name/";
 
-        public List<String> alternativeUrls = new ArrayList<>();
+        public List<String> alternativeUrls = new ArrayList<>(asList("https://authserver.ely.by/api/users/profiles/minecraft/"));
 
         @Comment("""
             
