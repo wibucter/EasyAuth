@@ -24,7 +24,7 @@ import xyz.nikitacartes.easyauth.utils.StoneCutterUtils;
 
 import java.util.UUID;
 
-import static xyz.nikitacartes.easyauth.integrations.MojangApi.getUuid;
+import static xyz.nikitacartes.easyauth.integrations.MojangApi.getUuidWithAlternativeAuth;
 import static xyz.nikitacartes.easyauth.utils.EasyLogger.*;
 
 @Mixin(ServerLoginPacketListenerImpl.class)
@@ -86,7 +86,7 @@ public abstract class ServerLoginPacketListenerImplMixin {
         }
 
         UUID sentUuid = packet.profileId();
-        MigrationService.Decision decision = MigrationService.decide(MigrationService.mode(), MigrationService.takeoversEnabled(), playerData, username, sentUuid, () -> getUuid(username));
+        MigrationService.Decision decision = MigrationService.decide(MigrationService.mode(), MigrationService.takeoversEnabled(), playerData, username, sentUuid, () -> getUuidWithAlternativeAuth(username));
         LogDebug("Player " + username + " logs in as " + decision.login());
 
         if (decision.store() != null) {
